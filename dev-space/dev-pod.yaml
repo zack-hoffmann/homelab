@@ -8,7 +8,7 @@ metadata:
 spec:
   containers:
   - name: dev
-    image: mcr.microsoft.com/devcontainers/java:21
+    image: maven:3.9.11-eclipse-temurin-25
     command: ["sleep", "infinity"]
     resources:
       limits:

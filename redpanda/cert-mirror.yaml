@@ -1,0 +1,13 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: redpanda-kafka-cert
+  namespace: redpanda
+spec:
+  secretName: redpanda-kafka-tls-secret
+  issuerRef:
+    name: internal-issuer
+    kind: ClusterIssuer
+  dnsNames:
+    - "*.redpanda.redpanda.svc.cluster.local"
+    - "redpanda.redpanda.svc.cluster.local"

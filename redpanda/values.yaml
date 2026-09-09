@@ -14,3 +14,27 @@ console:
     - hosts:
       - redpanda.gamedev.the-hoffmanns.org
       secretName: redpanda-console-tls-secret
+
+tls:
+  enabled: true
+  certs:
+    default:
+      enabled: true
+    redpanda-shared-tls-secret:
+      secretRef:
+        name: redpanda-kafka-tls-secret
+      caEnabled: true
+
+listeners:
+  kafka:
+    tls:
+      enabled: true
+      cert: redpanda-shared-tls-secret
+  admin:
+    tls:
+      enabled: true
+      cert: redpanda-shared-tls-secret
+  rpc:
+    tls:
+      enabled: true
+      cert: default
