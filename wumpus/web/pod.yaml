@@ -13,15 +13,31 @@ spec:
         items:
           - key: ca.crt
             path: redpanda.crt
-# TODO pull down JAR
+
   initContainers:
     - name: fetch-jar
-      image: alpine:latest
+      image: alpine:3.19
       command: ["sh", "-c"]
       args:
         - |
           apk add --no-cache curl
-          curl -L -o /app/wumpus-socket-server.jar https://githubusercontent.com
+          
+          # The exact GitHub Packages Maven layout URL derived from your logs
+          URL="https://github.com"
+          
+          echo "Fetching JAR file from private GitHub Packages registry..."
+          curl -L -f -u "${GH_USER}:${GH_TOKEN}" -o /app/wumpus-socket-server.jar "$URL"
+      env:
+        - name: GH_USER
+          valueFrom:
+            secretKeyRef:
+              name: github-packages-cred
+              key: username
+        - name: GH_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: github-packages-cred
+              key: token
       volumeMounts:
         - name: app-storage
           mountPath: /app

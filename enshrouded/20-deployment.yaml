@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: enshrouded
+  namespace: enshrouded
+  labels:
+    app: enshrouded
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: enshrouded
+  template:
+    metadata:
+      labels:
+        app: enshrouded
+    spec:
+      containers:
+      - name: enshrouded
+        image: mornedhels/enshrouded-server:latest
+        imagePullPolicy: Always
+        env:
+        - name: SERVER_NAME
+          value: "Hoffmann Family Server"
+        resources:
+          requests:
+            cpu: "4000m"
+            memory: "8Gi"
+          limits:
+            cpu: "8000m"
+            memory: "24Gi"
+        ports:
+        - name: game
+          containerPort: 15637
+          protocol: UDP
+        - name: query
+          containerPort: 27015
+          protocol: UDP
+        volumeMounts:
+        - name: server-data
+          mountPath: /opt/enshrouded
+      volumes:
+      - name: server-data
+        persistentVolumeClaim:
+          claimName: enshrouded-nfs-pvc
