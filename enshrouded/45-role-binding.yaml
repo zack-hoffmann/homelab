@@ -1,0 +1,13 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: enshrouded-restarter-binding
+  namespace: enshrouded
+subjects:
+- kind: ServiceAccount
+  name: enshrouded-robot
+  namespace: enshrouded
+roleRef:
+  kind: ClusterRole
+  name: enshrouded-restarter-role
+  apiGroup: rbac.authorization.k8s.io

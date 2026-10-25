@@ -1,0 +1,26 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: enshrouded-daily-restart
+  namespace: enshrouded
+spec:
+  schedule: "0 8 * * *"
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          serviceAccountName: enshrouded-robot
+          restartPolicy: OnFailure
+          containers:
+          - name: kubectl
+            image: bitnami/kubectl:latest
+            command:
+            - "kubectl"
+            - "delete"
+            - "pod"
+            - "-l"
+            - "app=enshrouded"
+            - "-n"
+            - "enshrouded"
