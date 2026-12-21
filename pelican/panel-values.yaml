@@ -1,0 +1,17 @@
+panel:
+  url: https://admin.games.the-hoffmanns.org
+
+ingress:
+  enabled: true
+  className: traefik
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+  hosts:
+    - host: admin.games.the-hoffmanns.org
+      paths:
+        - path: /
+          pathType: Prefix
+  tls:
+    - secretName: pelican-panel-tls
+      hosts:
+        - admin.games.the-hoffmanns.org
