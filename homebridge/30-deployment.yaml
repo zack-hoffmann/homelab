@@ -18,33 +18,43 @@ spec:
       hostNetwork: true
       dnsPolicy: ClusterFirstWithHostNet
       containers:
-      - name: homebridge
-        image: homebridge/homebridge:latest
-        imagePullPolicy: IfNotPresent
-        env:
-        - name: TZ
-          value: America/New_York
-        ports:
-        - name: ui
-          containerPort: 8581
-        - name: homekit
-          containerPort: 51826
-        volumeMounts:
-        - name: homebridge-data
-          mountPath: /homebridge
-        readinessProbe:
-          httpGet:
-            path: /
-            port: 8581
-          initialDelaySeconds: 20
-          periodSeconds: 10
-        livenessProbe:
-          httpGet:
-            path: /
-            port: 8581
-          initialDelaySeconds: 60
-          periodSeconds: 30
+        - name: homebridge
+          image: homebridge/homebridge:latest
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: TZ
+              value: America/New_York
+          ports:
+            - name: ui
+              containerPort: 8581
+            - name: homekit
+              containerPort: 51826
+          volumeMounts:
+            - name: homebridge-data
+              mountPath: /homebridge
+          startupProbe:
+            httpGet:
+              path: /
+              port: 8581
+            periodSeconds: 15
+            timeoutSeconds: 5
+            failureThreshold: 40
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 8581
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            timeoutSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 8581
+            initialDelaySeconds: 60
+            periodSeconds: 30
+            timeoutSeconds: 5
+            failureThreshold: 6
       volumes:
-      - name: homebridge-data
-        persistentVolumeClaim:
-          claimName: homebridge-data
+        - name: homebridge-data
+          persistentVolumeClaim:
+            claimName: homebridge-data
