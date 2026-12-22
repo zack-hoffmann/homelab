@@ -5,6 +5,7 @@ metadata:
   namespace: homebridge
 spec:
   replicas: 1
+  progressDeadlineSeconds: 1800
   strategy:
     type: Recreate
   selector:
@@ -32,13 +33,18 @@ spec:
           volumeMounts:
             - name: homebridge-data
               mountPath: /homebridge
+            - name: homebridge-node-modules
+              mountPath: /homebridge/node_modules
+            - name: homebridge-npm-cache
+              mountPath: /homebridge/.npm
           startupProbe:
             httpGet:
               path: /
               port: 8581
-            periodSeconds: 15
+            initialDelaySeconds: 30
+            periodSeconds: 30
             timeoutSeconds: 5
-            failureThreshold: 40
+            failureThreshold: 120
           readinessProbe:
             httpGet:
               path: /
@@ -58,3 +64,7 @@ spec:
         - name: homebridge-data
           persistentVolumeClaim:
             claimName: homebridge-data
+        - name: homebridge-node-modules
+          emptyDir: {}
+        - name: homebridge-npm-cache
+          emptyDir: {}
