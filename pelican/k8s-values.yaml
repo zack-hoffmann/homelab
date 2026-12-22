@@ -1,0 +1,19 @@
+gateway:
+  panelURL: https://admin.games.the-hoffmanns.org
+  nodeTokenID: "jYjQj4yt6KikYyLz"
+  nodeToken: "GXA75m3nw5IbSToCUnilBZ8ZCBJsSJOw97Xv2sNd4hBSAHwsta9AGhy1fuvFPS32"
+  ingress:
+    enabled: true
+    className: traefik
+    annotations:
+      cert-manager.io/cluster-issuer: letsencrypt-prod
+    host: play.games.the-hoffmanns.org
+    tls:
+      secretName: pelican-gateway-tls
+
+defaultClass:
+  spec:
+    storage:
+      storageClassName: local-path
+    exposure:
+      mode: LoadBalancer
