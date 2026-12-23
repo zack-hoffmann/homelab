@@ -23,6 +23,13 @@
 5. systemctl start sssd
 6. Grant sudo to any necessary users: sudo usermod -a -G sudo zack
 
+## Config Details
+### Google Home
+Project ID: device-management-518522
+Device Access Project ID: fa4ce733-c966-4a4a-85f8-6c3d7f3989b0
+Client ID: 689358907151-pj0juebublpu0v863bpuf8l0n7cf793n.apps.googleusercontent.com
+Client Secret: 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
+
 ## TODOs
 - [x] Set up DNS on venser
 - [x] Clean up DNS/hostnames on all machines
