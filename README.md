@@ -59,5 +59,9 @@ Client Secret: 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
 - [X] Automatic backup
 - [X] Automatic palworld restart
 - [X] Password vault
-- [ ] Minecraft
 - [X] RAM boost
+- [X] Pelican Panel
+- [X] Pelican NFS Share
+- [X] Pelican storage class (storage class name "nfs-games")
+- [X] Pelican K8s
+- [X] Minecraft
